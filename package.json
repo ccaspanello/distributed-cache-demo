@@ -1,0 +1,18 @@
+{
+  "name": "distributed-cache-demo",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "clean": "pnpm -r clean && pnpm rimraf node_modules",
+    "build": "pnpm -r build",
+    "start": "docker compose up --build --scale backend=3"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.6.3",
+  "dependencies": {
+    "rimraf": "^6.1.3"
+  }
+}
