@@ -4,15 +4,20 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "clean": "pnpm -r clean && pnpm rimraf node_modules",
-    "build": "pnpm -r build",
-    "start": "docker compose up --build --scale backend=3"
+    "clean": "pnpm -r --parallel clean && pnpm rimraf node_modules",
+    "generate-swagger": "pnpm -r --parallel generate-swagger",
+    "build": "pnpm generate-swagger && pnpm -r build",
+    "dev": "pnpm -r --parallel dev",
+    "start:backend": "docker compose up --build --scale backend=3",
+    "start:frontend": "pnpm --filter=@workspace/frontend docker",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,css,scss,md}\""
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "packageManager": "pnpm@10.6.3",
-  "dependencies": {
-    "rimraf": "^6.1.3"
+  "devDependencies": {
+    "rimraf": "^6.1.3",
+    "prettier": "^3.4.2"
   }
 }

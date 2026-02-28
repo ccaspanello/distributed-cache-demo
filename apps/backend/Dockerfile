@@ -1,21 +1,13 @@
-FROM node:20-alpine AS builder
+FROM node:20-alpine
 
 WORKDIR /app
-RUN corepack enable && corepack prepare pnpm@latest --activate
 
-COPY package.json pnpm-lock.yaml ./
-RUN pnpm install --frozen-lockfile
+# Copy only what's needed to run (pre-built locally)
+COPY package.json ./
+COPY dist ./dist
 
-COPY . .
-RUN pnpm run build
-
-FROM node:20-alpine AS runner
-WORKDIR /app
-
-RUN corepack enable && corepack prepare pnpm@latest --activate
-COPY --from=builder /app/package.json /app/pnpm-lock.yaml ./
-COPY --from=builder /app/node_modules ./node_modules
-COPY --from=builder /app/dist ./dist
+# Install production dependencies only (no lockfile needed)
+RUN npm install --omit=dev
 
 EXPOSE 3000
 CMD ["node", "dist/main.js"]
