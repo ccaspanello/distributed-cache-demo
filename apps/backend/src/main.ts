@@ -3,6 +3,7 @@ import { AppModule } from './app.module';
 import { DocumentBuilder, SwaggerDocumentOptions, SwaggerModule } from '@nestjs/swagger';
 import { INestApplication } from '@nestjs/common';
 import { writeFileSync } from 'node:fs';
+import { TaskState } from './task/dto/task-state.dto';
 
 const setupSwagger = (app: INestApplication) => {
   const config = new DocumentBuilder()
@@ -15,6 +16,7 @@ const setupSwagger = (app: INestApplication) => {
     operationIdFactory: (controllerKey: string, methodKey: string) =>
       // Simplifies the operation ID by removing 'Controller' from the controller name
       `${controllerKey.replace('Controller', '')}_${methodKey}`,
+    extraModels: [TaskState],
   };
 
   const documentFactory = () => SwaggerModule.createDocument(app, config, options);

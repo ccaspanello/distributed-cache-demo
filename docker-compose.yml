@@ -1,15 +1,24 @@
 services:
+  valkey:
+    image: valkey/valkey:latest
+    ports:
+      - "6379:6379"
+
   backend:
     build:
       context: ./apps/backend
       dockerfile: Dockerfile
     environment:
       - PORT=3000
+      - VALKEY_HOST=valkey
+      - VALKEY_PORT=6379
+    depends_on:
+      - valkey
 
   nginx:
     image: nginx:alpine
     ports:
-      - "8080:80"  # Hit http://localhost:8080 to access load-balanced backend
+      - "8081:80"  # Hit http://localhost:8081 to access load-balanced backend
     volumes:
       - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
     depends_on:

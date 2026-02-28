@@ -29,12 +29,15 @@ const TableRow = (props: { taskId: string }) => {
       }
     };
 
+    let errorCount = 0;
     eventSource.onerror = () => {
-      setData({ status: 'error', progress: 0 });
-      eventSource.close();
-      setTimeout(() => {
-        removeTaskId(taskId);
-      }, 2000);
+      if(++errorCount > 3) {
+        setData({ status: 'error', progress: 0 });
+        eventSource.close();
+        setTimeout(() => {
+          removeTaskId(taskId);
+        }, 2000);
+      }
     };
 
     return () => {
@@ -43,10 +46,12 @@ const TableRow = (props: { taskId: string }) => {
   }, [taskId, removeTaskId]);
 
   return (
-    <div className="flex items-center gap-2 p-2">
-      <div className="w-[32rem]">{taskId}</div>
-      <div className="w-30">{data?.status.toUpperCase()}</div>
-      <ProgressBar progress={data?.progress || 0} />
+    <div className="flex flex-col gap-2 p-2 border border-gray-200 m-2">
+      <div className="w-[32rem]">TaskId: {taskId}</div>
+      <div className="flex items-center  gap-2">
+        <div className="w-30">{data?.status.toUpperCase()}</div>
+        <ProgressBar progress={data?.progress || 0} />
+      </div>
     </div>
   );
 };
